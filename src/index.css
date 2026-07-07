@@ -505,3 +505,204 @@ a:hover {
 
 .text-center { text-align: center; }
 .text-muted { color: var(--text-light); font-size: 0.8rem; }
+.flex-wrap { flex-wrap: wrap; }
+
+/* =============================================
+   Stat Cards — Financial Dashboard Components
+   ============================================= */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .stat-grid-2 { grid-template-columns: 1fr; }
+}
+
+.stat-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--slate-300);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  opacity: 0.08;
+  transform: translate(20px, -20px);
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-card-primary  { border-left-color: var(--indigo-600); }
+.stat-card-primary::before  { background: var(--indigo-600); }
+
+.stat-card-success  { border-left-color: var(--emerald-600); }
+.stat-card-success::before  { background: var(--emerald-600); }
+
+.stat-card-warning  { border-left-color: var(--amber-500); }
+.stat-card-warning::before  { background: var(--amber-500); }
+
+.stat-card-danger   { border-left-color: var(--rose-600); }
+.stat-card-danger::before   { background: var(--rose-600); }
+
+.stat-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.stat-card-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  line-height: 1;
+}
+
+.stat-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+.stat-card-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Amount Text */
+.amount-text {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--emerald-700);
+}
+
+.amount-text-red {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--rose-600);
+}
+
+/* Progress Bar */
+.progress-wrap {
+  width: 100%;
+  background: var(--slate-100);
+  border-radius: 9999px;
+  height: 6px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
+  transition: width 0.5s ease;
+}
+
+/* Net Balance Card */
+.net-balance-card {
+  background: linear-gradient(135deg, var(--slate-800) 0%, var(--slate-900) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.net-balance-card h4 {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.net-balance-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.net-balance-positive { color: #6ee7b7; }
+.net-balance-negative { color: #fca5a5; }
+
+/* Payment Option Buttons */
+.payment-options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.payment-opt-btn {
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--slate-200);
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--slate-700);
+}
+
+.payment-opt-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.payment-opt-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+/* Section Divider */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+/* Inline Info Row */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--slate-100);
+  font-size: 0.875rem;
+}
+
+.info-row:last-child { border-bottom: none; }
+.info-row-label { color: var(--text-light); }
+.info-row-value { font-weight: 600; color: var(--slate-800); }
+

@@ -17,40 +17,68 @@ export default function Register() {
       return alert("Nama, email, dan password wajib diisi!");
     }
 
+    if (password.length < 6) {
+      return alert("Password minimal 6 karakter!");
+    }
+
     setLoading(true);
-    // signup auth
+
+    // signup auth — kirim nama dan role sebagai metadata untuk trigger database
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        data: { nama, role }
+      }
     });
 
     if (error) {
       setLoading(false);
-      return alert(error.message);
+      console.error("Auth signUp error:", error);
+      // Terjemahkan pesan error Supabase ke Bahasa Indonesia
+      if (error.message.includes("already registered") || error.message.includes("already been registered")) {
+        return alert("Email ini sudah terdaftar. Silakan login atau gunakan email lain.");
+      }
+      if (error.message.includes("invalid email")) {
+        return alert("Format email tidak valid.");
+      }
+      if (error.message.includes("Password should be")) {
+        return alert("Password terlalu lemah. Gunakan minimal 6 karakter.");
+      }
+      return alert("Pendaftaran gagal: " + error.message);
     }
 
     // pastikan user ada
     if (!data.user) {
       setLoading(false);
-      return alert("User tidak ditemukan setelah register");
+      // Kemungkinan email sudah terdaftar tapi menunggu konfirmasi
+      return alert("Pendaftaran gagal. Email ini mungkin sudah terdaftar atau menunggu konfirmasi. Coba cek inbox email Anda.");
     }
 
     // insert ke profiles
     const { error: insertError } = await supabase.from("profiles").insert([
       {
         id: data.user.id,
-        nama: nama,
+        name: nama,
         role: role,
       },
     ]);
 
+
     setLoading(false);
     if (insertError) {
-      console.error(insertError);
-      return alert("Gagal simpan profil");
+      console.error("Insert profiles error:", insertError);
+      if (insertError.code === "23505") {
+        // Duplicate key — akun sudah terdaftar
+        return alert("Akun dengan email ini sudah terdaftar. Silakan login.");
+      }
+      if (insertError.code === "42501") {
+        return alert("Gagal simpan profil: izin ditolak (RLS Policy). Hubungi administrator.");
+      }
+      return alert("Gagal simpan profil: " + insertError.message);
     }
 
-    alert("Pendaftaran berhasil!");
+    alert("Pendaftaran berhasil! Silakan cek email Anda untuk konfirmasi akun, lalu login.");
     navigate("/login");
   };
 
